@@ -1,8 +1,7 @@
-Following the first Tutorial, found in Etyllica/examples
+Following the first Tutorial, found in Etyllica/src/examples
 
-First, you have to choose if your application is an Applet or Frame
+First, you have to choose if your application is an Applet or Frame, here I will choose applet so My class will extends Etyllica. Etyllica class extends Applet, so our Tutorial1 class is an Applet too.
 
-Etyllica class extends Applet, so our Tutorial1 class is an Applet too.
 ```
 public class Tutorial1 extends Etyllica {
 ```
@@ -48,24 +47,77 @@ import examples.etyllica.tutorial1.application.HelloWorld;
 
 public class Tutorial1 extends Etyllica {
 
-	private static final long serialVersionUID = 1L;
+ 	private static final long serialVersionUID = 1L;
 
-	public Tutorial1() {
-		super(800, 600);
-	}
+ 	public Tutorial1() {
+ 		super(800, 600);
+ 	}
 	
 	@Override
-	public void startGame() {
+ 	public void startGame() {
 		
-		//Etyllica tries to find the resources as your Application should be
-		//To avoid this you should put your /res/images in /Project/bin/examples/etyllica/tutorial1/
+		//Etyllica tries to find the resources as your Application should be /assets/images
+		//To avoid this you should put your resources in /Project/bin/examples/etyllica/tutorial1/
 		
-		//Upping three directories we have /Project/bin/res/images
+		//Upping three directories we have /Project/bin/assets/images
 		String s = getClass().getResource("").toString();
 		setPath(s+"../../../");
 		
 		setMainApplication(new HelloWorld(w,h));
-	}
+ 	}
 	
 }
+```
+
+Now we have to create a new class HelloWorld that extends Application
+
+```
+package examples.etyllica.tutorial01;
+
+import br.com.etyllica.core.application.Application;
+import br.com.etyllica.core.event.GUIEvent;
+import br.com.etyllica.core.event.KeyEvent;
+import br.com.etyllica.core.event.PointerEvent;
+import br.com.etyllica.core.video.Graphic;
+import br.com.etyllica.layer.ImageLayer;
+
+public class HelloWorld extends Application{
+
+	public HelloWorld(int w, int h) {
+		super(w, h);
+	}
+
+        //Here I create a Layer to "hold" my image
+	private ImageLayer hello;
+
+	@Override
+	public void load() {
+		//Here I set the coordinates (x,y) and the image url
+		hello = new ImageLayer(200,100,"hello.png");
+
+ 		loading = 100;
+		
+ 	}
+
+	@Override
+	public void draw(Graphic g) {
+                //Now, I'm just drawing the image
+		hello.draw(g);		
+	}
+	
+
+ 	@Override
+	public GUIEvent updateMouse(PointerEvent event) {
+		// I won't manage mouve events
+		return null;
+	}
+	
+	@Override
+	public GUIEvent updateKeyboard(KeyEvent event) {
+		// I won't manage keyboard events
+		return null;
+	}	
+
+}
+
 ```
