@@ -24,7 +24,7 @@ Start Game is called on Etyllica's initialization, the method setMainApplication
 
 ```
 @Override
-public void startGame() {
+public Application startApplication() {
 		
 	//Etyllica tries to find the resources as your Application should be
 	//To avoid this you should put your /assets/images in /YourProject/bin/examples/etyllica/tutorial1/
@@ -33,7 +33,7 @@ public void startGame() {
 	String s = getClass().getResource("").toString();
 	setPath(s+"../../../");
 		
-	setMainApplication(new HelloWorld(w,h));
+	return new HelloWorld(w,h);
 }
 ```
 
@@ -54,7 +54,7 @@ public class Tutorial1 extends Etyllica {
  	}
 	
 	@Override
- 	public void startGame() {
+ 	public Application startApplication() {
 		
 		//Etyllica tries to find the resources as your Application should be /assets/images
 		//To avoid this you should put your resources in /Project/bin/examples/etyllica/tutorial1/
@@ -63,7 +63,7 @@ public class Tutorial1 extends Etyllica {
 		String s = getClass().getResource("").toString();
 		setPath(s+"../../../");
 		
-		setMainApplication(new HelloWorld(w,h));
+		return new HelloWorld(w,h);
  	}
 	
 }
@@ -103,19 +103,6 @@ public class HelloWorld extends Application{
 	public void draw(Graphic g) {
                 //Now, I'm just drawing the image
 		hello.draw(g);		
-	}
-	
-
- 	@Override
-	public GUIEvent updateMouse(PointerEvent event) {
-		// I won't manage mouve events
-		return null;
-	}
-	
-	@Override
-	public GUIEvent updateKeyboard(KeyEvent event) {
-		// I won't manage keyboard events
-		return null;
 	}	
 
 }
