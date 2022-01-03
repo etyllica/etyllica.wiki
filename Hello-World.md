@@ -108,11 +108,8 @@ public class HelloWorld extends Application{
 }
 
 ```
-  //Etyllica tries to find the resources as your Application should be
-		//To avoid this you should put your /res/images in /Project/bin/examples/etyllica/tutorial1/
-		
-		//Upping three directories we have /Project/bin/res/images
-		String s = getClass().getResource("").toString();
-		setPath(s+"../../../");
-		
-		setMainApplication(new HelloWorld(w,h));
+ 	//Upping three directories we have /Project/bin/res/images
+	String s = getClass().getResource("").toString();
+	setPath(s+"../../../");
+	
+	setMainApplication(new HelloWorld(w,h));
